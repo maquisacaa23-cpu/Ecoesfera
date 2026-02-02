@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoEsfera | El Futuro de la Conservación</title>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #1a4d2e;
+      --secondary: #4f6f52;
+      --accent: #82cd47;
+      --text: #e8dfca;
+      --white: #ffffff;
+      --dark: #092613;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; scroll-behavior: smooth; }
+
+    body { background-color: #f4f7f4; color: #333; overflow-x: hidden; }
+
+    /* --- Navegación --- */
+    nav {
+      position: fixed; top: 0; width: 100%; padding: 1.5rem 5%;
+      display: flex; justify-content: space-between; align-items: center;
+      background: rgba(14, 45, 26, 0.9); backdrop-filter: blur(15px);
+      z-index: 2000; border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .logo { color: var(--white); font-weight: 900; font-size: 1.6rem; letter-spacing: 2px; }
+    .logo span { color: var(--accent); }
+    .nav-links a { color: var(--white); text-decoration: none; margin-left: 2rem; font-weight: 500; font-size: 0.8rem; text-transform: uppercase; transition: 0.3s; }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* --- Hero Section --- */
+    .hero {
+      height: 100vh; background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=1600&q=80');
+      background-size: cover; background-position: center; display: flex;
+      flex-direction: column; justify-content: center; align-items: center; color: white; text-align: center; padding: 0 10%;
+    }
+    .hero h1 { font-size: clamp(3rem, 10vw, 5rem); line-height: 1; margin-bottom: 1.5rem; }
+    .hero p { font-size: 1.2rem; max-width: 700px; margin-bottom: 2rem; font-weight: 300; }
+
+    /* --- Sección Ecosistemas --- */
+    .ecosistemas { padding: 6rem 10%; background: #fff; }
+    .section-title { text-align: center; margin-bottom: 4rem; }
+    .section-title h2 { font-size: 3rem; color: var(--primary); }
+
+    .grid-eco { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+    
+    .eco-card {
+      position: relative; border-radius: 25px; overflow: hidden; height: 450px;
+      cursor: pointer; transition: 0.5s; box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    }
+    .eco-card img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+    .eco-card:hover img { transform: scale(1.1); filter: brightness(0.6); }
+
+    .eco-info {
+      position: absolute; bottom: 0; padding: 2rem; color: white;
+      background: linear-gradient(transparent, rgba(0,0,0,0.8)); width: 100%;
+    }
+    .eco-info h3 { font-size: 1.8rem; margin-bottom: 0.5rem; }
+    .btn-more {
+      background: var(--accent); border: none; padding: 10px 25px; border-radius: 30px;
+      color: var(--primary); font-weight: bold; cursor: pointer; margin-top: 10px;
+      transition: 0.3s;
+    }
+    .btn-more:hover { background: white; transform: translateY(-3px); }
+
+    /* --- Modales --- */
+    .modal {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.9); display: none; justify-content: center;
+      align-items: center; z-index: 3000; padding: 20px;
+    }
+    .modal-content {
+      background: white; width: 100%; max-width: 900px; max-height: 85vh;
+      border-radius: 30px; overflow-y: auto; position: relative; animation: modalIn 0.4s ease-out;
+    }
+    @keyframes modalIn { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    
+    .modal-header img { width: 100%; height: 350px; object-fit: cover; }
+    .modal-body { padding: 3rem; }
+    .close-modal {
+      position: absolute; top: 20px; right: 25px; font-size: 2rem;
+      color: white; cursor: pointer; z-index: 3001; background: rgba(0,0,0,0.5);
+      width: 45px; height: 45px; border-radius: 50%; display: flex; justify-content: center; align-items: center;
+    }
+
+    .data-box { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 2rem; }
+    .data-item { background: #f0fdf4; padding: 1.5rem; border-radius: 15px; border-left: 5px solid var(--accent); }
+    .data-item i { color: var(--primary); margin-bottom: 10px; font-size: 1.2rem; }
+
+    /* --- Curiosidades --- */
+    .did-you-know {
+      background: var(--dark); color: white; padding: 6rem 10%; display: flex; flex-wrap: wrap; gap: 2rem;
+    }
+    .did-you-know-header { flex: 1 1 300px; }
+    .fact-card { background: rgba(255,255,255,0.05); padding: 2.5rem; border-radius: 20px; flex: 1 1 300px; border: 1px solid rgba(255,255,255,0.1); }
+
+    footer { background: var(--dark); color: #888; padding: 3rem; text-align: center; border-top: 1px solid #1a3d24; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">ECO<span>ESFERA</span></div>
+    <div class="nav-links">
+      <a href="#home">Explorar</a>
+      <a href="#ecosistemas">Ecosistemas</a>
+      <a href="#sabias">Curiosidades</a>
+    </div>
+  </nav>
+
+  <header class="hero" id="home">
+    <h1 data-aos="zoom-out">Naturaleza Infinita</h1>
+    <p data-aos="fade-up" data-aos-delay="200">Descubre los secretos de los ecosistemas más vibrantes del planeta y entiende por qué nuestra supervivencia depende de su equilibrio.</p>
+  </header>
+
+  <section class="ecosistemas" id="ecosistemas">
+    <div class="section-title" data-aos="fade-up">
+      <h2>Explora lo Inexplorado</h2>
+      <p>Haz clic en cada bioma para desplegar datos científicos y amenazas actuales.</p>
+    </div>
+
+    <div class="grid-eco">
+      <div class="eco-card" onclick="openModal('modal-selva')" data-aos="fade-up">
+        <img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=800&q=80" alt="Selva">
+        <div class="eco-info">
+          <h3>Selva Amazónica</h3>
+          <p>El pulmón del mundo bajo la lupa científica.</p>
+          <button class="btn-more">Saber más</button>
+        </div>
+      </div>
+
+      <div class="eco-card" onclick="openModal('modal-artico')" data-aos="fade-up" data-aos-delay="100">
+        <img src="https://images.unsplash.com/photo-1517783999520-f068d34414b1?auto=format&fit=crop&w=800&q=80" alt="Ártico">
+        <div class="eco-info">
+          <h3>Desiertos de Hielo</h3>
+          <p>El regulador térmico global está desapareciendo.</p>
+          <button class="btn-more">Saber más</button>
+        </div>
+      </div>
+
+      <div class="eco-card" onclick="openModal('modal-arrecife')" data-aos="fade-up" data-aos-delay="200">
+        <img src="https://images.unsplash.com/photo-1546026423-9d220a83ee7a?auto=format&fit=crop&w=800&q=80" alt="Mar">
+        <div class="eco-info">
+          <h3>Arrecifes Coralinos</h3>
+          <p>Megaciudades submarinas de biodiversidad absoluta.</p>
+          <button class="btn-more">Saber más</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="modal-selva" class="modal">
+    <div class="close-modal" onclick="closeModal('modal-selva')">&times;</div>
+    <div class="modal-content">
+      <div class="modal-header"><img src="https://images.unsplash.com/photo-1552084117-56a987666449?auto=format&fit=crop&w=1200&q=80"></div>
+      <div class="modal-body">
+        <h2>La Amazonía: Un Gigante de Carbono</h2>
+        <p>Produce el 20% del oxígeno del mundo y recicla su propia agua mediante la evapotranspiración.</p>
+        <div class="data-box">
+          <div class="data-item"><h4><i class="fas fa-biohazard"></i> Amenaza</h4><p>Deforestación: se pierden miles de hectáreas al año.</p></div>
+          <div class="data-item"><h4><i class="fas fa-flask"></i> Ciencia</h4><p>Alberga más del 10% de la biodiversidad conocida.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-artico" class="modal">
+    <div class="close-modal" onclick="closeModal('modal-artico')">&times;</div>
+    <div class="modal-content">
+      <div class="modal-header"><img src="https://images.unsplash.com/photo-1414490929659-9a12b7e31907?auto=format&fit=crop&w=1200&q=80"></div>
+      <div class="modal-body">
+        <h2>Ártico: El Espejo de la Tierra</h2>
+        <p>El hielo refleja la radiación solar de vuelta al espacio (Efecto Albedo), manteniendo fresco el planeta.</p>
+        <div class="data-box">
+          <div class="data-item"><h4><i class="fas fa-thermometer-three-quarters"></i> Amenaza</h4><p>El calentamiento en los polos es 2 veces más rápido que el promedio global.</p></div>
+          <div class="data-item"><h4><i class="fas fa-snowflake"></i> Dato</h4><p>Si todo el hielo de Groenlandia se derrite, el nivel del mar subiría 7 metros.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-arrecife" class="modal">
+    <div class="close-modal" onclick="closeModal('modal-arrecife')">&times;</div>
+    <div class="modal-content">
+      <div class="modal-header"><img src="https://images.unsplash.com/photo-1583212292454-1fe6229603b7?auto=format&fit=crop&w=1200&q=80"></div>
+      <div class="modal-body">
+        <h2>Arrecifes: Viveros del Océano</h2>
+        <p>Aunque cubren menos del 1% del océano, albergan al 25% de todas las especies marinas.</p>
+        <div class="data-box">
+          <div class="data-item"><h4><i class="fas fa-water"></i> Amenaza</h4><p>El blanqueamiento por aumento de temperatura mata al coral.</p></div>
+          <div class="data-item"><h4><i class="fas fa-fish"></i> Impacto</h4><p>Más de 500 millones de personas dependen de ellos para alimentarse.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="did-you-know" id="sabias">
+    <div class="did-you-know-header">
+      <h2 style="font-size: 3rem; margin-bottom: 2rem;">¿Sabías que...?</h2>
+      <p>La naturaleza no deja de sorprendernos con sus mecanismos de defensa y adaptación.</p>
+    </div>
+    <div class="fact-card" data-aos="fade-up">
+      <i class="fas fa-tree" style="font-size: 3rem; color: #82cd47; margin-bottom: 1rem;"></i>
+      <h3>Comunicación Subterránea</h3>
+      <p>Los árboles se comunican mediante redes de hongos (Wood Wide Web) para compartir nutrientes y advertirse de peligros.</p>
+    </div>
+    <div class="fact-card" data-aos="fade-up" data-aos-delay="200">
+      <i class="fas fa-tint" style="font-size: 3rem; color: #54bab9; margin-bottom: 1rem;"></i>
+      <h3>Agua Milenaria</h3>
+      <p>El agua que bebes hoy es la misma que existía en la época de los dinosaurios; el ciclo hidrológico es el sistema de reciclaje perfecto.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 ECOESFERA - Ciencia y Conservación aplicada al Diseño.</p>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 800, once: true });
+
+    function openModal(id) {
+      document.getElementById(id).style.display = "flex";
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).style.display = "none";
+      document.body.style.overflow = "auto";
+    }
+
+    // Cerrar con clic afuera
+    window.onclick = function(event) {
+      if (event.target.classList.contains('modal')) {
+        event.target.style.display = "none";
+        document.body.style.overflow = "auto";
+      }
+    }
+
+    // Cerrar con tecla ESC
+    document.addEventListener('keydown', (e) => {
+      if (e.key === "Escape") {
+        document.querySelectorAll('.modal').forEach(m => m.style.display = "none");
+        document.body.style.overflow = "auto";
+      }
+    });
+  </script>
+</body>
+</html>
